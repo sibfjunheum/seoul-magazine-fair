@@ -55,6 +55,8 @@ header {
 }
 /* 제목(클릭하면 새로고침). 제목 크기는 여기 250px로 조절 */
 header h1 { flex: 0 1 250px; }
+/* 영문 제목은 더 길어서, 국문과 글자 높이가 같도록 너비를 비율대로 늘림 (1234.2 : 798.5) */
+html.en header h1 { flex-basis: calc(250px * 1234.2 / 798.5); }
 header a { display: block; }
 
 /* 한/EN 전환 버튼: 본문과 같은 크기, 볼드 */
