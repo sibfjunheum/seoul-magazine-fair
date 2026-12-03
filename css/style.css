@@ -42,13 +42,35 @@ ol, ul { list-style: none; }
 header {
   padding: var(--m) 0;
   border-bottom: var(--line);
+  /* 상단 고정: 스크롤해도 제목·버튼·아래 선이 위에 붙어 있음 */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  /* 제목은 왼쪽, 한/EN 버튼은 오른쪽 끝 */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--m);
 }
-/* 제목(클릭하면 새로고침). 제목 크기는 여기 width로 조절 */
-header a {
-  display: block;
-  width: min(250px, 100%);
-  margin: 0 auto;
+/* 제목(클릭하면 새로고침). 제목 크기는 여기 250px로 조절 */
+header h1 { flex: 0 1 250px; }
+header a { display: block; }
+
+/* 한/EN 전환 버튼: 본문과 같은 크기, 볼드 */
+.lang {
+  flex-shrink: 0;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
 }
+
+/* 한/영: html에 .en이 붙으면 영문, 아니면 국문만 보임 */
+html:not(.en) .en, html.en .ko { display: none; }
 header svg {
   display: block;
   width: 100%;
@@ -63,6 +85,11 @@ h1, h2, h3, summary { font-size: 16px; font-weight: 600; }
 .info dl {
   display: grid;
   grid-template-columns: 7em 1fr;
+}
+html.en .info dl { grid-template-columns: 15em 1fr; } /* 영문 항목명이 길어서 넓게 */
+@media (max-width: 600px) {
+  html.en .info dl { grid-template-columns: 1fr; }
+  html.en .info dd + dt { margin-top: 8px; }
 }
 .info .note { margin-top: 10px; font-size: 14px; }
 
